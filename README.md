@@ -1,7 +1,5 @@
 # João Lucca
 
-**Full Stack Developer | Software Engineering Student**
-
 I'm a Full Stack Developer and Software Engineering student. My current focus is building AI runtimes and full-stack systems.
 
 
