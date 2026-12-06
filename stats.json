@@ -9,24 +9,24 @@
   },
   "languages": [
     {
-      "name": "Jupyter Notebook",
-      "bytes": 7303392,
-      "percent": 67.5
-    },
-    {
       "name": "Python",
       "bytes": 1432884,
-      "percent": 13.2
+      "percent": 40.7
     },
     {
       "name": "TypeScript",
       "bytes": 734539,
-      "percent": 6.8
+      "percent": 20.9
     },
     {
       "name": "JavaScript",
       "bytes": 583939,
-      "percent": 5.4
+      "percent": 16.6
+    },
+    {
+      "name": "PHP",
+      "bytes": 308097,
+      "percent": 8.8
     }
   ]
 }

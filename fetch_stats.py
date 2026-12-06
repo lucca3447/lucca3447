@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent
 STATS_FILE = ROOT / "stats.json"
 USERNAME = os.environ.get("GITHUB_USERNAME", "lucca3447")
 EXCLUDED_REPOS = {USERNAME.lower()}
+EXCLUDED_LANGUAGES = {"Jupyter Notebook"}
 
 
 def request_json(url: str, headers: dict) -> dict | list:
@@ -42,6 +43,8 @@ def fetch_stats(username: str, token: str = "", existing: dict | None = None) ->
             continue
         langs = request_json(repo["languages_url"], headers)
         for name, size in langs.items():
+            if name in EXCLUDED_LANGUAGES:
+                continue
             lang_bytes[name] = lang_bytes.get(name, 0) + int(size)
 
     prev_metrics = existing.get("metrics", {}) if existing else {}
