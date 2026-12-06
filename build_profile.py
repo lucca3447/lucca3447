@@ -4,6 +4,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).parent
 DATA_FILE = ROOT / "profile.json"
+STATS_FILE = ROOT / "stats.json"
 OUT_DIR = ROOT / "assets"
 
 THEMES = {
@@ -26,6 +27,7 @@ THEMES = {
         "ink_soft": "#575247",
         "muted": "#6B6558",
         "divider": "#C4BDA4",
+        "slot_empty": "#C6BFA7",
         "row_bg": "#D5CEB5",
         "row_border": "#BDB69C",
         "accent": "#B85A44",
@@ -51,6 +53,7 @@ THEMES = {
         "ink_soft": "#B3AD99",
         "muted": "#979180",
         "divider": "#38352E",
+        "slot_empty": "#33302A",
         "row_bg": "#1E1D19",
         "row_border": "#36332C",
         "accent": "#C96A53",
@@ -303,13 +306,119 @@ def render_button_svg(link: dict, mode: str) -> str:
 """
 
 
+def render_stats_svg(stats: dict, mode: str) -> str:
+    t = THEMES[mode]
+    metrics = stats.get("metrics", {})
+    langs = stats.get("languages", [])[:4]
+    updated_at = stats.get("updated_at", "")
+
+    metric_items = [
+        ("COMMITS", metrics.get("commits", 0), True),
+        ("PULL REQUESTS", metrics.get("pull_requests", 0), False),
+        ("REPOSITORIES", metrics.get("repositories", 0), False),
+        ("STARS EARNED", metrics.get("stars", 0), False),
+    ]
+
+    metric_rows = []
+    for i, (label, val, highlight) in enumerate(metric_items):
+        y = i * 31
+        dot_fill = t["accent"] if highlight else t["ink"]
+        metric_rows.append(
+            f'      <rect x="0" y="{y}" width="290" height="24" fill="{t["row_bg"]}" />\n'
+            f'      <line x1="0" y1="{y + 24}" x2="290" y2="{y + 24}" stroke="{t["row_border"]}" stroke-width="1" />\n'
+            f'      <rect x="11" y="{y + 9.5}" width="5" height="5" fill="{dot_fill}" />\n'
+            f'      <text x="25" y="{y + 15.5}" class="sans t-cat c-ink">{esc(label)}</text>\n'
+            f'      <text x="278" y="{y + 15.5}" text-anchor="end" class="mono t-stat c-ink">{esc(val)}</text>'
+        )
+    metrics_svg = "\n".join(metric_rows)
+
+    lang_rows = []
+    for i, lang in enumerate(langs):
+        y = i * 31
+        pct = float(lang.get("percent", 0))
+        filled = max(1, min(16, round((pct / 100.0) * 16))) if pct > 0 else 0
+        bar_fill = t["accent"] if i == 0 else t["ink"]
+
+        blocks = []
+        for slot in range(16):
+            bx = 166 + slot * 15
+            fill = bar_fill if slot < filled else t["slot_empty"]
+            op = "0.92" if slot < filled else "0.7"
+            blocks.append(f'<rect x="{bx}" y="{y + 7}" width="11" height="10" fill="{fill}" opacity="{op}" />')
+        blocks_svg = "\n      ".join(blocks)
+
+        lang_rows.append(
+            f'      <rect x="0" y="{y}" width="485" height="24" fill="{t["row_bg"]}" />\n'
+            f'      <line x1="0" y1="{y + 24}" x2="485" y2="{y + 24}" stroke="{t["row_border"]}" stroke-width="1" />\n'
+            f'      <rect x="11" y="{y + 9.5}" width="5" height="5" fill="{bar_fill}" />\n'
+            f'      <text x="25" y="{y + 15.5}" class="sans t-items c-ink">{esc(lang["name"])}</text>\n'
+            f'      {blocks_svg}\n'
+            f'      <text x="473" y="{y + 15.5}" text-anchor="end" class="mono t-pct c-val">{pct:.1f}%</text>'
+        )
+    langs_svg = "\n".join(lang_rows)
+
+    sync_label = f"SYNC: {updated_at}" if updated_at else ""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 172" width="860" height="172" role="img" aria-label="GitHub Telemetry and Language Allocation ({mode})">
+  <defs>
+    <style>
+{FONT_CSS}
+      .t-sec {{ font-size: 11px; font-weight: 700; letter-spacing: 2.4px; }}
+      .t-cat {{ font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }}
+      .t-items {{ font-size: 11px; font-weight: 600; }}
+      .t-stat {{ font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; }}
+      .t-pct {{ font-size: 10.5px; font-weight: 600; letter-spacing: 0.4px; }}
+      .t-meta {{ font-size: 9.5px; font-weight: 500; letter-spacing: 1.1px; }}
+
+      .c-ink {{ fill: {t['ink']}; }}
+      .c-val {{ fill: {t['ink_val']}; }}
+      .c-hd {{ fill: {t['hd_fg']}; }}
+    </style>
+  </defs>
+
+  <!-- Left Panel: GitHub Telemetry -->
+  <g transform="translate(0, 0)">
+    <rect x="3" y="3" width="322" height="168" fill="{t['ink']}" opacity="0.14" />
+    <rect x="0.5" y="0.5" width="321" height="167" fill="{t['panel_bg']}" stroke="{t['panel_border']}" stroke-width="1" />
+    <rect x="0" y="0" width="322" height="25" fill="{t['hd_bg']}" />
+    <rect x="11" y="8.5" width="8" height="8" fill="{t['hd_fg']}" />
+    <text x="27" y="16.5" class="sans t-sec c-hd">GITHUB TELEMETRY</text>
+
+    <g transform="translate(16, 37)">
+{metrics_svg}
+    </g>
+  </g>
+
+  <!-- Right Panel: Language Allocation -->
+  <g transform="translate(340, 0)">
+    <rect x="3" y="3" width="517" height="168" fill="{t['ink']}" opacity="0.14" />
+    <rect x="0.5" y="0.5" width="516" height="167" fill="{t['panel_bg']}" stroke="{t['panel_border']}" stroke-width="1" />
+    <rect x="0" y="0" width="517" height="25" fill="{t['hd_bg']}" />
+    <rect x="11" y="8.5" width="8" height="8" fill="{t['hd_fg']}" />
+    <text x="27" y="16.5" class="sans t-sec c-hd">LANGUAGE ALLOCATION</text>
+    <text x="503" y="16" text-anchor="end" class="mono t-meta c-hd" opacity="0.75">{esc(sync_label)}</text>
+
+    <g transform="translate(16, 37)">
+{langs_svg}
+    </g>
+  </g>
+</svg>
+"""
+
+
 def main() -> None:
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    stats = json.loads(STATS_FILE.read_text(encoding="utf-8")) if STATS_FILE.exists() else None
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for mode in ("light", "dark"):
         target = OUT_DIR / f"profile-{mode}.svg"
         target.write_text(render_profile_svg(data, mode), encoding="utf-8")
         print(f"Generated {target.relative_to(ROOT)}")
+
+        if stats is not None:
+            stats_target = OUT_DIR / f"stats-{mode}.svg"
+            stats_target.write_text(render_stats_svg(stats, mode), encoding="utf-8")
+            print(f"Generated {stats_target.relative_to(ROOT)}")
 
         for link in data.get("links", []):
             btn_target = OUT_DIR / f"btn-{link['id']}-{mode}.svg"
