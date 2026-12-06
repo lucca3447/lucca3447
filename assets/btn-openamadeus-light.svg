@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 34" width="244" height="34" role="img" aria-label="OPENAMADEUS">
+  <defs>
+    <style>
+      .sans { font-family: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Noto Sans', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', 'Cascadia Mono', 'Consolas', 'Liberation Mono', monospace; }
+      .btn-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; fill: #DAD4BB; }
+      .btn-sub { font-size: 9.5px; font-weight: 500; letter-spacing: 1px; fill: #DAD4BB; }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="241" height="31" fill="#454138" opacity="0.16" />
+  <rect x="0.5" y="0.5" width="240" height="30" fill="#454138" stroke="#454138" stroke-width="1" />
+  <polygon points="15,11.5 19,15.5 15,19.5 11,15.5" fill="#E07A62" />
+  <text x="26" y="19.5" class="sans btn-lbl">OPENAMADEUS</text>
+  <text x="231" y="19.5" text-anchor="end" class="mono btn-sub" opacity="0.85">v0.4.0</text>
+</svg>

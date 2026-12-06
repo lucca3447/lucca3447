@@ -1,0 +1,63 @@
+{
+  "header": {
+    "title": "JOÃO LUCCA // LUCCA3447",
+    "role": "FULL-STACK & AI RUNTIMES",
+    "location": "FEIRA DE SANTANA, BA"
+  },
+  "profile": {
+    "about_lines": [
+      "Full-Stack Developer & Software",
+      "Engineering student focused on",
+      "AI runtimes and web systems."
+    ],
+    "education_title": "B.Sc. Software Engineering",
+    "education_meta": "2025 – 2028",
+    "languages": "PT-BR / EN / ES",
+    "interests": [
+      "Human Simulation · Time Travel",
+      "Games · Anime · Manga"
+    ]
+  },
+  "stack": [
+    { "category": "BACKEND / API", "items": "Python · FastAPI · PHP · Laravel" },
+    { "category": "FRONTEND", "items": "React · TypeScript · Vite · TailwindCSS" },
+    { "category": "DATABASES", "items": "PostgreSQL · SQLite · MySQL · ChromaDB" },
+    { "category": "INFRA & AI", "items": "Docker · Nginx · Google Colab" }
+  ],
+  "current_focus": {
+    "title": "OPENAMADEUS",
+    "version": "v0.4.0",
+    "status": "ACTIVE",
+    "description": "Multimodal AI Companion Runtime"
+  },
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LINKEDIN",
+      "sublabel": "JOÃO LUCCA",
+      "url": "https://www.linkedin.com/in/joao-lucca-sotero-b899a5369",
+      "width": 216,
+      "primary": false
+    },
+    {
+      "id": "huggingface",
+      "label": "HUGGING FACE",
+      "sublabel": "LUCCA3447",
+      "url": "https://huggingface.co/lucca3447",
+      "width": 232,
+      "primary": false
+    },
+    {
+      "id": "openamadeus",
+      "label": "OPENAMADEUS",
+      "sublabel": "v0.4.0",
+      "url": "https://github.com/lucca3447/OpenAmadeus",
+      "width": 244,
+      "primary": true
+    }
+  ],
+  "footer": {
+    "left": "UTC-3",
+    "right": "LUCCA3447 // GITHUB"
+  }
+}

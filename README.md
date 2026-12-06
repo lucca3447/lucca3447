@@ -1,45 +1,46 @@
-# João Lucca
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg" />
+    <img alt="João Lucca - Full-Stack Developer & AI Runtimes" src="./assets/profile-light.svg" width="860" />
+  </picture>
+</p>
 
-I'm a Full Stack Developer and Software Engineering student. My current focus is building AI runtimes and full-stack systems.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=lucca3447&show_icons=true&bg_color=24231E&title_color=DAD4BB&text_color=CFC9B2&icon_color=C96A53&border_color=454138&border_radius=0&hide_rank=true&custom_title=GITHUB+STATS" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=lucca3447&show_icons=true&bg_color=E3DEC9&title_color=454138&text_color=454138&icon_color=B85A44&border_color=454138&border_radius=0&hide_rank=true&custom_title=GITHUB+STATS" />
+    <img height="165" src="https://github-readme-stats.vercel.app/api?username=lucca3447&show_icons=true&bg_color=E3DEC9&title_color=454138&text_color=454138&icon_color=B85A44&border_color=454138&border_radius=0&hide_rank=true&custom_title=GITHUB+STATS" alt="GitHub Stats" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=lucca3447&layout=compact&bg_color=24231E&title_color=DAD4BB&text_color=CFC9B2&border_color=454138&border_radius=0&custom_title=TOP+LANGUAGES" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=lucca3447&layout=compact&bg_color=E3DEC9&title_color=454138&text_color=454138&border_color=454138&border_radius=0&custom_title=TOP+LANGUAGES" />
+    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=lucca3447&layout=compact&bg_color=E3DEC9&title_color=454138&text_color=454138&border_color=454138&border_radius=0&custom_title=TOP+LANGUAGES" alt="Top Languages" />
+  </picture>
+</p>
 
-
-**Backend / API**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-
-
-**Frontend**
-
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-
-**Databases**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-005C84?style=flat-square&logo=mysql&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-F59E0B?style=flat-square)
-
-**Infra & Real-Time**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=black)
-
-
----
-
-### Languages
-- **Portuguese**
-- **English**
-- **Spanish**
-
-## Contact
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joão-lucca-sotero-b899a5369/)
-[![E-mail](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:jlucca.sotero@gmail.com)
+<p align="center">
+  <a href="https://www.linkedin.com/in/joao-lucca-sotero-b899a5369">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" />
+      <img src="./assets/btn-linkedin-light.svg" alt="LinkedIn - João Lucca" height="34" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://huggingface.co/lucca3447">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-huggingface-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-huggingface-light.svg" />
+      <img src="./assets/btn-huggingface-light.svg" alt="Hugging Face - lucca3447" height="34" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/lucca3447/OpenAmadeus">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-openamadeus-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-openamadeus-light.svg" />
+      <img src="./assets/btn-openamadeus-light.svg" alt="OpenAmadeus v0.4.0" height="34" />
+    </picture>
+  </a>
+</p>
