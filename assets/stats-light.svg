@@ -29,7 +29,7 @@
       <line x1="0" y1="24" x2="290" y2="24" stroke="#BDB69C" stroke-width="1" />
       <rect x="11" y="9.5" width="5" height="5" fill="#B85A44" />
       <text x="25" y="15.5" class="sans t-cat c-ink">COMMITS</text>
-      <text x="278" y="15.5" text-anchor="end" class="mono t-stat c-ink">961</text>
+      <text x="278" y="15.5" text-anchor="end" class="mono t-stat c-ink">962</text>
       <rect x="0" y="31" width="290" height="24" fill="#D5CEB5" />
       <line x1="0" y1="55" x2="290" y2="55" stroke="#BDB69C" stroke-width="1" />
       <rect x="11" y="40.5" width="5" height="5" fill="#454138" />
